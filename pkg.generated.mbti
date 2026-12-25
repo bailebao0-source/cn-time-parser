@@ -1,0 +1,77 @@
+// Generated file, DON'T EDIT IT
+package "bailebao0-source/cn-time-parser"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn days_in_month(Int32, Int32) -> Int32
+
+pub fn is_leap_year(Int32) -> Bool
+
+pub fn is_valid_date(Int32, Int32, Int32) -> Bool
+
+pub fn parse(String, DateTime) -> Result[Resolved, ParseError]
+
+pub fn parse_chinese_digits(String) -> Int32?
+
+pub fn parse_chinese_int(String) -> Int32?
+
+// Errors
+pub(all) suberror ParseError {
+  EmptyInput
+  InvalidMonth(Int32)
+  InvalidDate(Int32, Int32, Int32)
+  InvalidTime(String)
+  UnexpectedInput(Int32, String)
+}
+pub fn ParseError::message(Self) -> String
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct DateTime {
+  year : Int32
+  month : Int32
+  day : Int32
+  hour : Int32
+  minute : Int32
+  second : Int32
+}
+pub fn DateTime::add_days(Self, Int32) -> Self
+pub fn DateTime::add_seconds(Self, Int32) -> Self
+pub fn DateTime::compare_to(Self, Self) -> Int32
+pub fn DateTime::format(Self) -> String
+pub fn DateTime::format_iso(Self) -> String
+pub fn DateTime::from_unix_ms(Int64, Int32) -> Self
+pub fn DateTime::is_at_or_after(Self, Self) -> Bool
+pub fn DateTime::is_before(Self, Self) -> Bool
+pub fn DateTime::to_unix_seconds(Self, Int32) -> Int64
+pub fn DateTime::weekday(Self) -> Int32
+pub fn DateTime::weekday_cn(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Precision {
+  Year
+  Month
+  Day
+  Period
+  Hour
+  Minute
+  Second
+}
+pub fn Precision::name(Self) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Resolved {
+  datetime : DateTime
+  precision : Precision
+  has_date : Bool
+  has_time : Bool
+  explicit_year : Bool
+  rolled : Bool
+}
+
+// Type aliases
+
+// Traits

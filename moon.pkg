@@ -1,0 +1,4 @@
+// `parse` and its helpers deliberately return `Result[T, ParseError]` so that
+// callers can handle failures as plain values; silence the style lint that
+// prefers `raise`.
+warnings = "-result_error_return"
